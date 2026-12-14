@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅沐簽單</title>
+<meta name="apple-mobile-web-app-title" content="旅沐簽單">
+<meta name="theme-color" content="#0f766e">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+/* ★ 唯一要改的地方：換成你的網頁應用程式網址（結尾是 /exec），前後的單引號要留著 */
+var 開單網址 = 'https://script.google.com/macros/s/AKfycby-E8cpL9PHL95BwL0Ws4mGaVO_Qiue-58QZV9pqg1_h0ILCTSJQeWAyh84E-M3ggU/exec';
+
+(function () {
+  var ok = /^https:\/\/script\.google\.com\/.+\/exec$/.test(開單網址);
+  var go = /[?&]go=1/.test(location.search);
+  // 導遊專屬碼（?g=...）原樣帶到開單頁，打開就自動登入
+  var m = location.search.match(/[?&]g=([A-Za-z0-9]+)/);
+  var g = m ? m[1] : '';
+  window.__target = 開單網址 + (g ? '?g=' + g : '');
+  if (go && ok) { location.replace(window.__target); return; }
+  // 一般打開時先顯示說明，並把網址改成 ?go=1：
+  // 這時加到主畫面，之後從桌面點開就會直接跳到開單頁
+  if (!go && history.replaceState) history.replaceState(null, '', location.pathname + '?go=1' + (g ? '&g=' + g : ''));
+  window.__ok = ok;
+})();
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:#f3f5f7;color:#1f2933;font-size:16px;line-height:1.6}
+.wrap{max-width:480px;margin:0 auto;padding:24px 16px}
+.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.center{text-align:center}
+.logo{width:110px;height:110px;border-radius:24px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+h1{font-size:20px;margin:12px 0 2px}
+.muted{color:#7b8794;font-size:14px}
+.btn{display:block;text-align:center;background:#0f766e;color:#fff;text-decoration:none;border-radius:12px;padding:15px;font-size:18px;font-weight:bold;margin-top:14px}
+h2{font-size:17px;margin:0 0 6px}
+ol{margin:0;padding-left:22px}
+.err{background:#fde8e7;color:#b42318;border-radius:10px;padding:12px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="err" class="err" style="display:none">開單網址還沒設定好。請公司到 index.html 最上面把「開單網址」換成正確的網址。</div>
+  <div class="card center">
+    <img class="logo" src="apple-touch-icon.png" alt="">
+    <h1>感恩旅行社．旅沐假期</h1>
+    <div class="muted">電子二聯單</div>
+    <a id="start" class="btn" href="#">開始開單</a>
+  </div>
+  <div class="card">
+    <h2>把它放到手機桌面</h2>
+    <p class="muted" style="margin:0 0 8px">放好之後，從桌面的圖示點開，就會直接進入開單畫面。</p>
+    <b>iPhone</b>（要用 Safari 打開這一頁）
+    <ol>
+      <li>點下方的「分享」按鈕（方框加向上箭頭）</li>
+      <li>往下找「加入主畫面」</li>
+      <li>按右上角「新增」</li>
+    </ol>
+    <b style="display:block;margin-top:10px">Android</b>（用 Chrome 打開這一頁）
+    <ol>
+      <li>點右上角「⋮」</li>
+      <li>選「加到主畫面」或「安裝應用程式」</li>
+      <li>按「安裝」或「新增」</li>
+    </ol>
+    <p class="muted" style="margin:10px 0 0">以前放在桌面的舊圖示，請先從舊圖示打開，確認上方沒有黃色的「還沒上傳」提示，再刪掉。</p>
+  </div>
+</div>
+<script>
+if (window.__ok) document.getElementById('start').href = window.__target;
+else { document.getElementById('err').style.display = 'block'; document.getElementById('start').style.display = 'none'; }
+</script>
+</body>
+</html>
